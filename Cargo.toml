@@ -1,0 +1,50 @@
+[package]
+name = "asar-rust"
+version = "0.1.0"
+edition = "2024"
+description = "Rust port of @electron/asar — create and extract Electron ASAR archives"
+license = "MIT"
+repository = "https://github.com/lvzhenbo/asar-rust"
+rust-version = "1.85"
+keywords = ["asar", "electron", "archive", "pack", "cli"]
+categories = ["compression", "filesystem", "command-line-utilities"]
+
+[lib]
+name = "asar_rust"
+path = "src/lib.rs"
+
+[[bin]]
+name = "asar"
+path = "src/main.rs"
+
+[dependencies]
+sha2 = "0.11"
+serde = { version = "1.0.228", default-features = false, features = [
+    "derive",
+    "alloc",
+] }
+serde_json = { version = "1.0.149", default-features = false, features = [
+    "alloc",
+] }
+thiserror = "2.0.18"
+glob = "0.3.3"
+pathdiff = "0.2.3"
+indexmap = { version = "2.14.0", default-features = false, features = [
+    "std",
+    "serde",
+] }
+clap = { version = "4.6.1", default-features = false, features = [
+    "derive",
+    "std",
+    "help",
+    "usage",
+    "error-context",
+] }
+
+# 优化二进制体积的 release profile 配置
+[profile.release]
+opt-level = "z"   # 最小化体积优化
+lto = true        # 启用链接时优化（胖LTO）
+codegen-units = 1 # 单个代码生成单元，最大化内联和去重
+strip = "symbols" # 剥离调试符号
+panic = "abort"   # panic 时直接终止，不展开栈

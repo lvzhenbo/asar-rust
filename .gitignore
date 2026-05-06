@@ -1,0 +1,3 @@
+/target
+*.asar
+*.asar.unpacked/
